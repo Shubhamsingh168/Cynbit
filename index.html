@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cynbit Technologies | Interactive Solution Architect & Estimator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060b14;
+            color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .option-card {
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .option-card:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: #10b981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Navigation (Matches Cynbit Brand) -->
+    <header class="border-b border-slate-800/80 bg-slate-950/80 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div
+                    class="w-9 h-9 rounded-full border-2 border-emerald-400 flex items-center justify-center font-extrabold text-emerald-400 tracking-tighter text-sm">
+                    YN
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight text-white">CYNBIT</span>
+                    <span class="text-[11px] block text-emerald-400 font-medium -mt-1">Engineered for Optimism</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+                <a href="#architect" class="hover:text-emerald-400 transition">Solution Architect</a>
+                <a href="#comparison" class="hover:text-emerald-400 transition">Why This Upgrade?</a>
+                <a href="https://www.cynbit.in" target="_blank"
+                    class="text-xs px-3 py-1.5 rounded-full border border-slate-700 hover:border-emerald-400 transition">
+                    Live Site ↗
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 w-full">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-4">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Conversion & UX Prototype for Cynbit.in
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
+                Interactive <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Solution
+                    Architect</span>
+            </h1>
+            <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                Replacing static "Start Discovery" forms with an intelligent scoping engine. Select your business goal
+                to generate a tailored Cynbit tech stack, delivery timeline, and instant project blueprint.
+            </p>
+        </div>
+
+        <div id="architect" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 md:p-8 space-y-8">
+
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-xs font-bold uppercase tracking-wider text-emerald-400">01. Select Core
+                            Solution Domain</label>
+                        <span class="text-xs text-slate-400">Required</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="domain-options">
+                        <button type="button" data-domain="ai"
+                            class="option-card selected text-left p-4 rounded-xl bg-slate-900/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <i data-lucide="bot" class="w-5 h-5 text-emerald-400"></i>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Most
+                                    Popular</span>
+                            </div>
+                            <div class="font-semibold text-white text-sm">AI Automation Suite</div>
+                            <p class="text-xs text-slate-400 mt-1">Autonomous agents, LLM workflows & voice AI.</p>
+                        </button>
+
+                        <button type="button" data-domain="fullstack"
+                            class="option-card text-left p-4 rounded-xl bg-slate-900/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <i data-lucide="layers" class="w-5 h-5 text-cyan-400"></i>
+                            </div>
+                            <div class="font-semibold text-white text-sm">Custom SaaS & Cloud</div>
+                            <p class="text-xs text-slate-400 mt-1">Full-stack Web/Mobile apps & AWS/Azure infra.</p>
+                        </button>
+
+                        <button type="button" data-domain="growth"
+                            class="option-card text-left p-4 rounded-xl bg-slate-900/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-purple-400"></i>
+                            </div>
+                            <div class="font-semibold text-white text-sm">Technical SEO & Growth</div>
+                            <p class="text-xs text-slate-400 mt-1">CRM automation, performance ads & funnels.</p>
+                        </button>
+
+                        <button type="button" data-domain="saas_suite"
+                            class="option-card text-left p-4 rounded-xl bg-slate-900/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <i data-lucide="box" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <div class="font-semibold text-white text-sm">Proprietary Product Demo</div>
+                            <p class="text-xs text-slate-400 mt-1">Cynbit Studio, TenantEase, or Revio AI.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-3">02. Target
+                        Scale & Complexity</label>
+                    <div class="grid grid-cols-3 gap-3" id="scale-options">
+                        <button type="button" data-scale="mvp"
+                            class="option-card selected p-3 rounded-xl bg-slate-900/60 text-center">
+                            <div class="font-semibold text-white text-sm">Rapid MVP</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Validate fast</div>
+                        </button>
+                        <button type="button" data-scale="growth"
+                            class="option-card p-3 rounded-xl bg-slate-900/60 text-center">
+                            <div class="font-semibold text-white text-sm">Growth Scale</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">10k–50k+ users</div>
+                        </button>
+                        <button type="button" data-scale="enterprise"
+                            class="option-card p-3 rounded-xl bg-slate-900/60 text-center">
+                            <div class="font-semibold text-white text-sm">Enterprise</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">99.9% SLA & Zero-Trust</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-3">03. Optional
+                        Modules</label>
+                    <div class="flex flex-wrap gap-2.5" id="addon-options">
+                        <button type="button" data-addon="crm"
+                            class="addon-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-emerald-400 transition">
+                            + CRM / WhatsApp Sync
+                        </button>
+                        <button type="button" data-addon="analytics"
+                            class="addon-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-emerald-400 transition">
+                            + Real-Time BI Dashboard
+                        </button>
+                        <button type="button" data-addon="security"
+                            class="addon-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-emerald-400 transition">
+                            + Zero-Trust Cloud Audit
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Live Generated Blueprint (5 cols) -->
+            <div class="lg:col-span-5 glass-card rounded-2xl p-6 md:p-8 border-emerald-500/30 sticky top-24">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Live
+                            Blueprint</span>
+                        <h2 id="blueprint-title" class="text-xl font-bold text-white mt-0.5">Autonomous AI Agent System
+                        </h2>
+                    </div>
+                    <span id="readiness-badge"
+                        class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-semibold">
+                        System Ready
+                    </span>
+                </div>
+
+                <p id="blueprint-desc" class="text-xs text-slate-300 leading-relaxed mb-5">
+                    Custom LLM orchestration with autonomous task execution, RAG knowledge retrieval, and seamless API
+                    integration into your existing workflow.
+                </p>
+
+                <div class="mb-5">
+                    <span
+                        class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block mb-2">Recommended
+                        Cynbit Stack</span>
+                    <div id="stack-tags" class="flex flex-wrap gap-1.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-[11px] text-slate-400">Est. Delivery</div>
+                        <div id="est-timeline" class="text-base font-bold text-white mt-0.5">3 – 5 Weeks</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-[11px] text-slate-400">Est. Investment</div>
+                        <div id="est-cost" class="text-base font-bold text-emerald-400 mt-0.5">$2,500 – $4,500</div>
+                    </div>
+                </div>
+
+                <form id="discovery-form" class="space-y-3">
+                    <input type="email" id="client-email" required placeholder="Work email (e.g., founder@company.com)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                    <button type="submit"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20">
+                        <span>Lock Blueprint & Start Discovery</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <div id="form-success"
+                    class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200">
+                    <div class="font-bold text-emerald-400 mb-1">✓ Architectural Brief Generated!</div>
+                    <p id="success-summary"></p>
+                </div>
+            </div>
+        </div>
+
+        <section id="comparison" class="mt-16 pt-10 border-t border-slate-800/80">
+            <h3 class="text-lg font-bold text-white mb-6 text-center">UX & Conversion Impact Analysis</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/40 border border-rose-500/20">
+                    <div class="text-xs font-bold uppercase text-rose-400 mb-2">Before (Current Static Flow)</div>
+                    <ul class="text-xs text-slate-400 space-y-2 list-disc pl-4">
+                        <li>Visitors must read dense technical lists across multiple pages to understand what fits their
+                            needs.</li>
+                        <li>Generic "Start Discovery" CTAs provide zero upfront clarity on timelines, tech stack, or
+                            scope.</li>
+                        <li>Sales team receives unqualified leads with vague requirements.</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/40 border border-emerald-500/30">
+                    <div class="text-xs font-bold uppercase text-emerald-400 mb-2">After (Interactive Solution
+                        Architect)</div>
+                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
+                        <li>Interactive self-qualification guides prospects from problem to exact Cynbit architecture in
+                            15 seconds.</li>
+                        <li>Showcases Cynbit's real engineering stack (Next.js, FastAPI, LangChain, AWS) dynamically.
+                        </li>
+                        <li>Captures high-intent leads pre-tagged with domain, scale, and module requirements.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        Prototype built for Cynbit Technologies Challenge • Headquarters: Pratap Nagar, Jaipur
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const ARCHITECTURE_DATA = {
+            ai: {
+                title: "Autonomous AI Agent System",
+                desc: "Custom LLM orchestration with autonomous task execution, RAG knowledge retrieval, and multi-channel voice/chat automation.",
+                stack: ["Python", "FastAPI", "LangChain", "OpenAI", "Pinecone", "Docker"],
+                scales: {
+                    mvp: { time: "3 – 5 Weeks", cost: "$2,500 – $4,500" },
+                    growth: { time: "6 – 8 Weeks", cost: "$5,500 – $9,000" },
+                    enterprise: { time: "10 – 14 Weeks", cost: "$12,000+" }
+                }
+            },
+            fullstack: {
+                title: "Scalable SaaS & Cloud Platform",
+                desc: "High-performance web/mobile engineering with resilient backend microservices and zero-trust cloud deployment.",
+                stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Redis", "AWS"],
+                scales: {
+                    mvp: { time: "4 – 6 Weeks", cost: "$3,000 – $5,500" },
+                    growth: { time: "8 – 12 Weeks", cost: "$7,000 – $14,000" },
+                    enterprise: { time: "14 – 20 Weeks", cost: "$18,000+" }
+                }
+            },
+            growth: {
+                title: "Technical SEO & Funnel Engine",
+                desc: "Data-driven search dominance, high-conversion landing architecture, and automated CRM lead nurturing pipelines.",
+                stack: ["Next.js SSR", "Technical SEO", "CRM Webhooks", "Analytics", "Meta/Google Ads"],
+                scales: {
+                    mvp: { time: "2 – 3 Weeks", cost: "$1,200 – $2,200" },
+                    growth: { time: "4 – 6 Weeks", cost: "$2,800 – $5,000" },
+                    enterprise: { time: "Ongoing Retainer", cost: "$5,500+/mo" }
+                }
+            },
+            saas_suite: {
+                title: "Cynbit Proprietary Suite Rollout",
+                desc: "Rapid deployment & white-label customization of Cynbit Studio (EdTech), TenantEase (PropTech), or Revio (Reputation AI).",
+                stack: ["Cynbit Core", "Multi-Tenant SaaS", "Role-Based Access", "AI Sentiment API"],
+                scales: {
+                    mvp: { time: "1 – 2 Weeks", cost: "$800 – $1,500" },
+                    growth: { time: "2 – 4 Weeks", cost: "$2,000 – $4,000" },
+                    enterprise: { time: "4 – 6 Weeks", cost: "$5,000+" }
+                }
+            }
+        };
+
+        let state = {
+            domain: "ai",
+            scale: "mvp",
+            addons: new Set()
+        };
+
+        function renderBlueprint() {
+            const data = ARCHITECTURE_DATA[state.domain];
+            const scaleInfo = data.scales[state.scale];
+
+            document.getElementById("blueprint-title").textContent = data.title;
+            document.getElementById("blueprint-desc").textContent = data.desc;
+            document.getElementById("est-timeline").textContent =
+                state.addons.size > 0 ? `${scaleInfo.time} (+${state.addons.size} wk)` : scaleInfo.time;
+            document.getElementById("est-cost").textContent = scaleInfo.cost;
+
+            const stackContainer = document.getElementById("stack-tags");
+            const allTags = [...data.stack, ...Array.from(state.addons).map(a => a.toUpperCase())];
+            stackContainer.innerHTML = allTags
+                .map(tag => `<span class="px-2.5 py-1 rounded-md bg-slate-800 text-cyan-300 text-[11px] font-medium border border-slate-700">${tag}</span>`)
+                .join("");
+        }
+
+        document.querySelectorAll("#domain-options button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#domain-options button").forEach(b => b.classList.remove("selected"));
+                btn.classList.add("selected");
+                state.domain = btn.dataset.domain;
+                renderBlueprint();
+            });
+        });
+
+        document.querySelectorAll("#scale-options button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#scale-options button").forEach(b => b.classList.remove("selected"));
+                btn.classList.add("selected");
+                state.scale = btn.dataset.scale;
+                renderBlueprint();
+            });
+        });
+
+        document.querySelectorAll(".addon-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const addon = btn.dataset.addon;
+                if (state.addons.has(addon)) {
+                    state.addons.delete(addon);
+                    btn.classList.remove("border-emerald-400", "text-emerald-300", "bg-emerald-500/10");
+                } else {
+                    state.addons.add(addon);
+                    btn.classList.add("border-emerald-400", "text-emerald-300", "bg-emerald-500/10");
+                }
+                renderBlueprint();
+            });
+        });
+
+        document.getElementById("discovery-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("client-email").value;
+            const data = ARCHITECTURE_DATA[state.domain];
+            const addonsText = state.addons.size ? ` with modules (${Array.from(state.addons).join(", ")})` : "";
+            document.getElementById("success-summary").textContent =
+                `Sent "${data.title}" (${state.scale.toUpperCase()} tier)${addonsText} to ${email}. Cynbit's Jaipur engineering desk has received your structured brief.`;
+            document.getElementById("form-success").classList.remove("hidden");
+        });
+
+        renderBlueprint();
+    </script>
+</body>
+
+</html>
